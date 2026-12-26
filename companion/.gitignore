@@ -1,0 +1,4 @@
+/build/
+/companion
+/__pycache__/
+*.test

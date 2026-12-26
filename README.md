@@ -15,18 +15,21 @@
 | [电脑鼠标版 · 像素游乐场](https://onlylt.github.io/ditto-cursor/dist/) | 移动鼠标让百变怪追着跑，双击变身，滚动滚轮翻跟头。打开「变身图鉴」可以逐帧看动作。 |
 | [手机触屏版 · 贴纸游乐场](https://onlylt.github.io/ditto-cursor/mini/) | 用手指拖动，轻点弹跳、长按压扁、双击变身。也可以直接点选十种形态。 |
 
-网页里的百变怪只在当前页面活动。想让它跟着鼠标穿过桌面和其他应用窗口，请下载 Windows 版。
+网页里的百变怪只在当前页面活动。想让它跟着鼠标穿过桌面和其他应用窗口，请选择下方对应系统的桌面版。
 
 ## 下载
 
 | 版本 | 使用方式 |
 | --- | --- |
 | [Windows 桌面版 · DittoCursor.exe](https://github.com/onlyLT/ditto-cursor/raw/refs/heads/main/downloads/DittoCursor.exe) | 双击运行，免安装。百变怪在桌面和其他应用上方跟随，点击会穿透到下方窗口。 |
+| [macOS 13+ · 通用版 ZIP](https://github.com/onlyLT/ditto-cursor/raw/refs/heads/main/downloads/DittoCursor-macOS.zip) | Apple Silicon 和 Intel 通用。解压后打开 Ditto Cursor.app，从菜单栏设置。预览版尚未经过 Apple 公证。[首次打开说明](companion/README.md#macos) |
+| Linux · X11 · [x86_64](https://github.com/onlyLT/ditto-cursor/raw/refs/heads/main/downloads/DittoCursor-Linux-x86_64.tar.gz) / [ARM64](https://github.com/onlyLT/ditto-cursor/raw/refs/heads/main/downloads/DittoCursor-Linux-arm64.tar.gz) | 需要 GTK 3。完整解压后运行目录中的 `DittoCursor`。再次运行打开设置。[使用说明](companion/README.md) |
+| [Linux · GNOME Wayland 扩展 ZIP](https://github.com/onlyLT/ditto-cursor/raw/refs/heads/main/downloads/DittoCursor-GNOME.zip) | 面向 GNOME Shell 45–51，使用贴纸画风，从顶栏切换形态。按[扩展安装说明](companion/gnome/README.md)启用。其他 Wayland 桌面暂未适配。 |
 | [下载离线版 · ditto-playground.html](https://github.com/onlyLT/ditto-cursor/raw/refs/heads/main/downloads/ditto-playground.html) | 需要断网使用时，保存这个文件后用浏览器打开。也可以[直接在线玩](https://onlylt.github.io/ditto-cursor/dist/)。 |
 
-桌面版只需一个 EXE，无需管理员权限，无需联网。单击任务栏通知区域的百变怪图标，或再次打开程序，就能选择 **贴纸、立体、像素** 三种画风，调整大小、透明度和跟随速度。右键托盘图标可以变回原形、暂停或退出。
+**Windows、macOS 和 Linux X11** 均提供 **贴纸、立体、像素** 三种画风，支持十种形态、调整大小、透明度和跟随速度。macOS 和 Linux 为预览版，使用预绘制动作帧，保留系统指针。Linux 可运行 `echo "$XDG_SESSION_TYPE"` 区分 x11 与 wayland，用 `uname -m` 查看处理器架构。
 
-**隐藏光标后，按 Ctrl + Alt + F8 恢复。** 隐藏默认关闭，只在本次运行中有效。开启后，小菱形标出真实点击位置，暂停或退出时恢复系统光标。详见[桌面设置与使用说明](desktop/README.md)。
+**Windows 版**只需一个 EXE，无需管理员权限，无需联网。单击托盘图标或再次运行可打开设置。隐藏系统光标默认关闭，启用后可用 **Ctrl + Alt + F8** 恢复。详见 [Windows 设置与使用说明](desktop/README.md)。
 
 ## 试试这些动作
 
@@ -39,9 +42,11 @@
 | 滚动、快速来回摇晃 | 翻跟头、眼冒金星 |
 | 停下约 13 秒 | 打瞌睡，轻轻移动即可唤醒 |
 
-打开「场景道具」，去碰一碰草莓、星星、蘑菇和蝴蝶。加上原形，一共有十种形态。
+在 Windows 版打开「场景道具」，去碰一碰草莓、星星、蘑菇和蝴蝶。加上原形，一共有十种形态。
 
 ## 从源码运行
+
+macOS 与 Linux X11 使用 Go 和系统原生界面，详见[构建与验证步骤](companion/README.md#源码与验证)。GNOME Shell 使用[独立扩展](companion/gnome/)。
 
 在仓库根目录打开 Windows PowerShell。使用 .NET Framework 4.x 自带的 C# 编译器和 WinForms，以下命令会执行检查，并在仓库根目录生成 `DittoCursor.exe`。
 
@@ -58,6 +63,10 @@
 
 ```text
 6ec2a62c6fce233eb018af24db30f03a29a25fb1ddb8393ba4737af4b4db7010  DittoCursor.exe
+9ca2ce86aca9af1db9d6f51d4fa23a820a5e9be5f61112ca4a119356bba9a738  DittoCursor-macOS.zip
+f41ff8528a17786ed3763553294ccb955fed23bced602e72eae91ec5949821e6  DittoCursor-Linux-x86_64.tar.gz
+38cd6c303ca18bfa5cef83a96aef200fb9c090e6465d35df4afaa571c32e2ff3  DittoCursor-Linux-arm64.tar.gz
+31f93197a96d6da4743d74d2187b005ce97fe823b108f39a79da3c592588e247  DittoCursor-GNOME.zip
 ffa3c8dfe623b0843768af2db8bb7de1d789afc480887ac6f8a8bc700c1c9591  ditto-playground.html
 ```
 

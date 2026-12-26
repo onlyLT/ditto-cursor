@@ -1,0 +1,55 @@
+name: Desktop checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'companion/**'
+      - 'downloads/DittoCursor-*'
+      - '.github/workflows/desktop.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: companion
+    env:
+      CGO_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - name: Check native bindings and the three sets of artwork
+        run: |
+          python3 build.py --assets
+          go vet ./...
+          go test -v ./...
+      - name: Test the shipped Mac application
+        if: runner.os == 'macOS'
+        run: |
+          ditto -x -k ../downloads/DittoCursor-macOS.zip "$RUNNER_TEMP/extracted"
+          app="$RUNNER_TEMP/extracted/Ditto Cursor.app/Contents/MacOS/DittoCursor"
+          "$app" --self-test
+          "$app" &
+          pid=$!
+          sleep 4
+          kill -0 "$pid"
+          "$app" --quit
+          wait "$pid"
+      - name: Test the shipped Linux executable
+        if: runner.os == 'Linux'
+        run: |
+          arch=$(uname -m)
+          if [ "$arch" = aarch64 ]; then arch=arm64; fi
+          tar -xzf "../downloads/DittoCursor-Linux-$arch.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/DittoCursor/DittoCursor" --self-test

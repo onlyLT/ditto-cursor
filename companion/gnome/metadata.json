@@ -1,0 +1,7 @@
+{
+  "uuid": "ditto-cursor@onlylt.github.io",
+  "name": "Ditto Cursor",
+  "description": "跟着鼠标跑的百变怪。双击变身，在顶栏选择形态、调整大小或暂停。",
+  "url": "https://github.com/onlyLT/ditto-cursor",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"]
+}
