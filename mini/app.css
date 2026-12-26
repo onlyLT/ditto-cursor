@@ -44,3 +44,8 @@ h1{margin:0;font-size:20px;font-weight:750}
 header{margin-top:44px}
 @media(max-height:690px){header{margin-top:48px}.actions{margin-bottom:10px}#forms i{width:44px;height:44px}#forms{min-height:122px;grid-row-gap:4px}section{padding-top:10px}}
 @media(max-height:510px) and (min-width:540px){header{margin-top:30px;padding-right:96px}}
+.web body{overflow-y:auto}
+.web main{height:100dvh;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.web header{margin-top:0;padding-right:0}
+@media(max-height:500px) and (max-width:539px){.web main{min-height:500px}}
+@media(max-height:460px) and (min-width:540px){.web main{min-height:300px}}

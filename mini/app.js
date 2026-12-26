@@ -1,5 +1,7 @@
 (function(){
 'use strict';
+// GitHub Pages has no floating mini-tool close/share controls.
+if (location.hostname.endsWith('.github.io')) document.documentElement.classList.add('web');
 var byId=function(id){return document.getElementById(id);};
 var field=byId('field'), stage=byId('stage'), c=stage.getContext('2d');
 var names=['百变怪','皮卡丘','妙蛙种子','小火龙','杰尼龟','伊布','胖丁','耿鬼','卡比兽','月亮伊布'];
