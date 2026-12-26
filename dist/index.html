@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#c0d3ff">
+  <title>Ditto Cursor · 百变怪游乐场</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="landscape.js"></script>
+  <script defer src="pixels.js"></script>
+  <script defer src="forms-a.js"></script>
+  <script defer src="forms-b.js"></script>
+  <script defer src="forms-c.js"></script>
+  <script defer src="actors.js"></script>
+  <script defer src="feedback.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header>
+    <h1><canvas id="brand" aria-hidden="true"></canvas><span>Ditto Cursor</span></h1>
+    <nav aria-label="页面">
+      <button type="button" id="play" aria-pressed="true"><i data-icon="pad"></i>游乐场</button>
+      <button type="button" id="book" aria-pressed="false"><i data-icon="book"></i>变身图鉴</button>
+    </nav>
+    <div class="tools">
+      <button type="button" id="sound" aria-label="关闭音效"><i data-icon="sound"></i></button>
+      <button type="button" id="night" aria-label="切换到夜晚"><i data-icon="moon"></i></button>
+      <button type="button" id="settings" aria-label="设置"><i data-icon="gear"></i></button>
+    </div>
+  </header>
+  <main id="playground">
+    <div id="arena" tabindex="0" role="application" aria-label="精灵互动区。移动鼠标或用方向键控制，空格跳跃，双击或按 T 变身。">
+      <canvas id="stage" aria-hidden="true"></canvas>
+    </div>
+    <div id="tip" aria-hidden="true"><i data-icon="pointer"></i><span>移动鼠标，碰一碰道具变身！</span></div>
+    <button type="button" class="small" id="restore" hidden><span></span><i data-icon="close"></i></button>
+    <div class="dock panel" role="group" aria-label="点击演示动作"></div>
+    <div class="sr" role="status" id="live"></div>
+  </main>
+  <main id="library" hidden>
+    <section class="guide panel">
+      <div class="viewer">
+        <div class="screen">
+          <span id="sheetName"></span>
+          <canvas id="preview" width="420" height="300"></canvas>
+          <output id="frame"></output>
+        </div>
+        <div class="transport">
+          <button id="pause" aria-label="暂停"><i data-icon="pause"></i></button>
+          <input type="range" min="0" max="23" value="0" id="scrub" aria-label="动画帧">
+          <button id="rate" aria-label="切换播放倍速">1×</button>
+        </div>
+        <div class="detail"><h2 id="eventName"></h2><p id="explain"></p></div>
+      </div>
+      <div class="cards">
+        <h2><i data-icon="spark"></i>动作一览</h2>
+        <div id="actions" class="tiles" role="group" aria-label="选择动作"></div>
+        <h2><i data-icon="heart"></i>选择形态</h2>
+        <div id="forms" class="tiles" role="group" aria-label="切换精灵形态"></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="preferences" aria-labelledby="dialogTitle" class="panel">
+    <div class="modal-title"><h2 id="dialogTitle"><i data-icon="gear"></i>游乐场设置</h2>
+      <button aria-label="关闭" id="close"><i data-icon="close"></i></button>
+    </div>
+    <label class="option" for="size">精灵大小<output id="scaleText">100%</output></label>
+    <input type="range" id="size" min="60" max="150" step="10" value="100">
+    <label class="option" for="speed">跟随速度<output id="speedText">适中</output></label>
+    <input type="range" id="speed" min="0" max="4" step="1" value="2">
+    <label class="option" for="effects">星光特效<input type="checkbox" id="effects" checked></label>
+    <label class="option" for="items">场景道具<input type="checkbox" id="items" checked></label>
+    <div class="custom">
+      <div><button class="small" id="import">导入自定义形态</button><button id="clear" hidden>移除</button></div>
+      <input id="upload" type="file" hidden accept="image/png,image/webp,image/gif,image/jpeg">
+      <p id="uploadTip" role="status">推荐透明背景的 PNG，仅保留在本机。</p>
+    </div>
+    <button class="small" id="reset">恢复默认设置</button>
+  </dialog>
+</body>
+</html>

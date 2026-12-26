@@ -1,0 +1,46 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#252325;background:#efeeec;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;background:#fffefa;border-radius:40px;display:flex;align-items:center;justify-content:center}
+button:active{transform:scale(.93)}
+button:focus{outline:none}
+button:focus-visible{outline:3px solid #a77bd2}
+main{display:flex;flex-direction:column;margin:auto;width:100%;height:100%;max-width:650px;padding:14px 16px 12px;padding-top:calc(12px + var(--safe-area-inset-top,env(safe-area-inset-top,0px)));padding-bottom:calc(12px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
+header,.bar,.actions{display:flex;align-items:center;flex:none}
+header{min-height:44px}
+#brand{margin-right:auto;display:flex;align-items:center;font-size:22px;font-weight:800;letter-spacing:-.9px}
+.thumb{background:url(./assets/thumbs.png) no-repeat 0 50%;background-size:1000% 100%;display:block;width:46px;height:46px}
+#brand i{margin-right:6px}
+#reset,#sound{height:40px;font-size:14px;font-weight:600}
+#reset{width:66px}
+#sound{width:40px;margin-left:8px}
+#sound svg{width:22px;height:22px}
+#sound[aria-pressed=false] #on,#sound[aria-pressed=true] #off{display:none}
+#field{position:relative;flex:1;min-height:114px;overflow:hidden;touch-action:none;cursor:grab;outline:none}
+#field:active{cursor:grabbing}
+#stage{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+#placeholder{position:absolute;top:50%;left:50%;width:164px;height:164px;transform:translate(-50%,-50%)}
+.help{color:#635d67;text-align:center;font-size:14px;line-height:24px;margin:4px 0 13px;flex:none}
+.actions{justify-content:space-between;margin-bottom:20px}
+.actions button{width:18.8%;font-size:15px;min-height:42px;font-weight:550}
+.actions [aria-pressed=true]{background:#ffc744}
+section{border-top:1px solid #dcdad6;padding-top:16px;flex:none}
+.bar{justify-content:space-between;margin:0 3px 9px}
+h1{margin:0;font-size:20px;font-weight:750}
+#random{padding:0 16px;height:39px;line-height:39px;font-weight:600;background:#ffc744;font-size:15px}
+#random svg{margin-right:6px}
+#forms{display:grid;grid-template-columns:repeat(5,1fr);grid-row-gap:9px;min-height:146px}
+#forms button{position:relative;flex-direction:column;background:transparent;font-size:13px;line-height:20px;white-space:nowrap}
+#forms i{z-index:1;width:53px;height:53px}
+#forms span{position:relative;z-index:1}
+#forms button[aria-pressed=true]{font-weight:700}
+#forms button[aria-pressed=true]:before{content:"";position:absolute;bottom:19px;width:80%;max-width:64px;height:19px;border-radius:50%;background:#ffc744}
+@media(min-height:790px) and (min-width:360px){main{padding-left:22px;padding-right:22px}#forms i{width:60px;height:60px}#forms button{font-size:14px}.actions{margin-bottom:24px}.help{margin-bottom:18px}}
+@media(max-width:360px){main{padding-left:10px;padding-right:10px}#brand{font-size:19px}#forms button{font-size:12px}}
+@media(max-height:640px){main{padding-top:5px;padding-bottom:6px}.bar{margin-bottom:5px}.actions{margin-bottom:9px}section{padding-top:9px}#forms{min-height:115px;grid-row-gap:3px}#forms i{width:42px;height:42px}.help{font-size:13px;margin-bottom:7px}.actions button,#reset,#sound,#random{min-height:35px;height:35px}}
+@media(max-height:460px) and (min-width:540px){main{max-width:1020px;display:grid;grid-template-columns:1fr 45%;grid-template-rows:auto 1fr auto auto;grid-column-gap:15px}header{grid-column:1 / 3}#field{grid-column:1;grid-row:2}.help{grid-column:1;grid-row:3}.actions{grid-column:1;grid-row:4}section{grid-column:2;grid-row:2 / 5;align-self:center;border:none}#forms button{font-size:11px}}
+@media(max-height:460px) and (max-width:539px){body{overflow-y:auto}main{height:536px}}
+/* Keep controls below the host's floating close/share capsule. */
+header{margin-top:44px}
+@media(max-height:690px){header{margin-top:48px}.actions{margin-bottom:10px}#forms i{width:44px;height:44px}#forms{min-height:122px;grid-row-gap:4px}section{padding-top:10px}}
+@media(max-height:510px) and (min-width:540px){header{margin-top:30px;padding-right:96px}}
