@@ -1,15 +1,28 @@
 # Ditto Cursor · 百变怪桌面伙伴
 
+**[打开游乐场，直接试玩](https://onlylt.github.io/ditto-cursor/)**　·　[电脑鼠标版](https://onlylt.github.io/ditto-cursor/dist/)　·　[手机触屏版](https://onlylt.github.io/ditto-cursor/mini/)
+
 一只跟着鼠标跑的百变怪。急转弯时，它的脑袋先转，身体和尾巴再追上来。双击试试，看看这次会变成谁。
 
-![百变怪的跟随、弹跳、分身、泡泡、拉伸、休息动作与十种形态](docs/preview.png)
+[![点击试玩 · 百变怪的跟随、弹跳、分身、泡泡、拉伸、休息动作与十种形态](docs/preview.png)](https://onlylt.github.io/ditto-cursor/)
+
+## 在线试玩
+
+点上面的预览图会自动选择适合当前设备的版本。两版都在浏览器里运行，无需安装或登录。
+
+| 直接打开 | 玩法 |
+| --- | --- |
+| [电脑鼠标版 · 像素游乐场](https://onlylt.github.io/ditto-cursor/dist/) | 移动鼠标让百变怪追着跑，双击变身，滚动滚轮翻跟头。打开「变身图鉴」可以逐帧看动作。 |
+| [手机触屏版 · 贴纸游乐场](https://onlylt.github.io/ditto-cursor/mini/) | 用手指拖动，轻点弹跳、长按压扁、双击变身。也可以直接点选十种形态。 |
+
+网页里的百变怪只在当前页面活动。想让它跟着鼠标穿过桌面和其他应用窗口，请下载 Windows 版。
 
 ## 下载
 
 | 版本 | 使用方式 |
 | --- | --- |
 | [Windows 桌面版 · DittoCursor.exe](https://github.com/onlyLT/ditto-cursor/raw/refs/heads/main/downloads/DittoCursor.exe) | 双击运行，免安装。百变怪在桌面和其他应用上方跟随，点击会穿透到下方窗口。 |
-| [离线网页版 · ditto-playground.html](https://github.com/onlyLT/ditto-cursor/raw/refs/heads/main/downloads/ditto-playground.html) | 保存后用浏览器打开，在像素游乐场里试玩，查看逐帧动作图鉴。 |
+| [下载离线版 · ditto-playground.html](https://github.com/onlyLT/ditto-cursor/raw/refs/heads/main/downloads/ditto-playground.html) | 需要断网使用时，保存这个文件后用浏览器打开。也可以[直接在线玩](https://onlylt.github.io/ditto-cursor/dist/)。 |
 
 桌面版只需一个 EXE，无需管理员权限，无需联网。单击任务栏通知区域的百变怪图标，或再次打开程序，就能选择 **贴纸、立体、像素** 三种画风，调整大小、透明度和跟随速度。右键托盘图标可以变回原形、暂停或退出。
 
@@ -28,12 +41,6 @@
 
 打开「场景道具」，去碰一碰草莓、星星、蘑菇和蝴蝶。加上原形，一共有十种形态。
 
-## 手机触摸体验
-
-用浏览器打开 [mini/index.html](mini/index.html) 即可体验贴纸版的触摸动作。轻点弹跳，长按压扁，手指拖动时百变怪会跟过来，快速上下滑动能翻滚。双击随机变身，也可在图鉴里直接选择形态。
-
-小红书小工具版本使用同一套 H5 文件，互动范围限于页面内。将 `mini` 目录的**内容**压缩为 ZIP，确保入口 `index.html` 在压缩包根目录。图集已放在 `mini/assets`，无需网络请求或设备权限。
-
 ## 从源码运行
 
 在仓库根目录打开 Windows PowerShell。使用 .NET Framework 4.x 自带的 C# 编译器和 WinForms，以下命令会执行检查，并在仓库根目录生成 `DittoCursor.exe`。
@@ -43,6 +50,8 @@
 ```
 
 网页版直接打开 `dist/index.html` 即可。使用 Node.js 22 运行 `node test/smoke.cjs` 检查交互，运行 `node offline.cjs` 在仓库上一级生成单文件「百变怪游乐场.html」。
+
+手机触屏版源码在 `mini/`。打包小红书小工具时，将该目录的**内容**压缩为 ZIP，确保 `index.html` 位于压缩包根目录。图集在 `mini/assets/`，无需申请设备权限。
 
 <details>
 <summary>下载文件的 SHA-256 校验值</summary>
