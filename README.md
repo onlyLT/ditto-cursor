@@ -62,7 +62,7 @@ macOS 与 Linux X11 使用 Go 和系统原生界面，详见[构建与验证步�
 <summary>下载文件的 SHA-256 校验值</summary>
 
 ```text
-6ec2a62c6fce233eb018af24db30f03a29a25fb1ddb8393ba4737af4b4db7010  DittoCursor.exe
+e7d4fde2a2dec0de3d85a664085e01016bff8250628b95699d92ab7f79baebca  DittoCursor.exe
 9ca2ce86aca9af1db9d6f51d4fa23a820a5e9be5f61112ca4a119356bba9a738  DittoCursor-macOS.zip
 f41ff8528a17786ed3763553294ccb955fed23bced602e72eae91ec5949821e6  DittoCursor-Linux-x86_64.tar.gz
 38cd6c303ca18bfa5cef83a96aef200fb9c090e6465d35df4afaa571c32e2ff3  DittoCursor-Linux-arm64.tar.gz

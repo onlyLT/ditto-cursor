@@ -20,6 +20,48 @@ namespace DittoDesktop
 #endif
         }
 
+#if TEST
+        // GDI+ can report OutOfMemoryException while widening a tiny heart
+        // or bubble highlight. Drive the real timer, including the last frames.
+        static void CheckSmallAccents()
+        {
+            var point = new Point(500,400);
+            var screen = new Rectangle(0,0,1280,800);
+            using (var rig = new Rig())
+            using (var frame = new Bitmap(240,240,PixelFormat.Format32bppPArgb))
+            using (var g = Graphics.FromImage(frame))
+            {
+                g.TranslateTransform(120,120);
+                foreach (bool sticker in new[]{false,true})
+                foreach (int size in new[]{26,36,48,64,96})
+                {
+                    rig.Sticker = sticker;
+                    var motion = new Motion(new Options());
+                    double dpi = size/36.0;
+                    motion.Tick(point,screen,dpi,0);
+                    motion.Input(1,0,point,10,dpi);
+                    motion.Input(2,0,point,30,dpi);
+                    foreach (int ms in new[]{94,95,96,100,300,539,540,541,542})
+                    {
+                        motion.Tick(point,screen,dpi,30+ms);
+                        if (motion.Animation!=Pose.Tap) throw new InvalidOperationException("expected tap");
+                        g.Clear(Color.Transparent);
+                        rig.Draw(g,motion,motion.ScaleSize,true);
+                    }
+                    motion.Input(16,0,point,700,dpi);
+                    foreach (int ms in new[]{28,40,41,45,46,60,70,73,75,740,1405,1407,1420,1434,1439,1452})
+                    {
+                        motion.Tick(point,screen,dpi,700+ms);
+                        if (motion.Animation!=Pose.Bubble) throw new InvalidOperationException("expected bubble");
+                        g.Clear(Color.Transparent);
+                        rig.Draw(g,motion,motion.ScaleSize,true);
+                    }
+                }
+            }
+            Check(true, "small click hearts and bubble arcs at both ends of the animation");
+        }
+#endif
+
         internal static int Run()
         {
             try
@@ -28,6 +70,7 @@ namespace DittoDesktop
                 Check(prefs.Style==2 && prefs.Sculpted,"matte sticker mode by default");
 #if TEST
                 Studio.Proof();
+                CheckSmallAccents();
 #endif
                 Motion m = new Motion(prefs);
                 Rectangle screen = new Rectangle(0, 0, 1280, 720);

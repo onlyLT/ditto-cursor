@@ -39,6 +39,8 @@ namespace DittoDesktop
         }
         private void Accents(Graphics g,bool effects,double bubble,double melt)
         {
+            // The inset highlight has diameter 40*bubble - 2. Shorter arcs
+            // can fail in GDI+ even at positive diameters.
             if(pose==Pose.Bubble&&bubble>.15)
             {
                 float r=(float)(bubble*20),y=(float)(-jump+2);
@@ -81,7 +83,10 @@ namespace DittoDesktop
                 {
                     path.AddBezier(x,y+size,x-2*size,y-size*.33f,x-size*.41f,y-size*1.48f,x,y-size*.53f);
                     path.AddBezier(x,y-size*.53f,x+size*.41f,y-size*1.48f,x+2*size,y-size*.33f,x,y+size);
-                    g.DrawPath(Pens.White,path);g.FillPath(Sticker?Brushes.LightCoral:Brushes.HotPink,path);
+                    // GDI+ can fail to widen the heart's cusp when it shrinks
+                    // below the stroke width. Keep the fill throughout the fade.
+                    if (size >= Pens.White.Width) g.DrawPath(Pens.White,path);
+                    g.FillPath(Sticker?Brushes.LightCoral:Brushes.HotPink,path);
                 }
             }
             if(pose==Pose.Dizzy)
