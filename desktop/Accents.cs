@@ -39,7 +39,7 @@ namespace DittoDesktop
         }
         private void Accents(Graphics g,bool effects,double bubble,double melt)
         {
-            if(pose==Pose.Bubble&&bubble>.025)
+            if(pose==Pose.Bubble&&bubble>.15)
             {
                 float r=(float)(bubble*20),y=(float)(-jump+2);
                 using (Pen outer=new Pen(Sticker?Color.FromArgb(200,99,163,174):Color.FromArgb(175,82,189,237),Sticker?.89f:1.35f))
